@@ -84,7 +84,7 @@ main{max-width:800px;margin:0 auto;padding:8px 8px 12px}
 /* Viewport */
 #view{
   overflow:auto;
-  max-height:58vh;
+  max-height:50vh;
   border:2px solid var(--border-strong);
   border-radius:var(--r-md);
   margin-bottom:8px;
@@ -150,7 +150,7 @@ button.on{
   padding:8px;
   box-shadow:0 -8px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,232,175,.14);
 }
-#panel{max-height:34vh;overflow:auto;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(217,166,58,.45) transparent}
+#panel{max-height:42vh;overflow:auto;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(217,166,58,.45) transparent}
 #panel::-webkit-scrollbar,#view::-webkit-scrollbar{width:5px;height:5px}
 #panel::-webkit-scrollbar-thumb,#view::-webkit-scrollbar-thumb{background:rgba(217,166,58,.4);border-radius:99px}
 #panel::-webkit-scrollbar-track,#view::-webkit-scrollbar-track{background:transparent}
@@ -160,68 +160,81 @@ button.on{
   from{opacity:0;transform:translateY(5px)}
   to{opacity:1;transform:translateY(0)}
 }
-#panel>#staff.open,#panel>#hire.open{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#panel:has(#staff.open,#hire.open){max-height:48vh}
+#panel>#staff.open,#panel>#hire.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow-x:hidden;width:100%}
+#panel:has(#staff.open,#hire.open){max-height:50vh;overflow-x:hidden}
 
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:2px}
+.row button{padding:5px 2px;font-size:11.5px;line-height:1.2}
 
-/* Cards (Hire & Staff) */
+/* Cards (Hire & Staff - zero horizontal scroll & compact 2x2 fit) */
 .hire-hd{
   grid-column:1/-1;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  padding:6px 9px;
+  gap:6px;
+  padding:4px 7px;
   background:rgba(38,16,38,.9);
   border:1px solid rgba(217,166,58,.32);
   border-radius:var(--r-sm);
-  font-size:12px;
+  font-size:11px;
   color:#ffe299;
+  min-width:0;
 }
+.hire-hd button{flex-shrink:0;padding:4px 8px;font-size:11px;white-space:nowrap}
 .card{
-  min-height:156px;
+  min-width:0;
+  min-height:0;
   margin:0;
-  padding:7px;
+  padding:5px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:5px;
-  font-size:12px;
+  gap:3px;
+  font-size:10.5px;
+  overflow:hidden;
   background:linear-gradient(180deg,#2b1331 0%,#1d0c22 100%);
   border:1.5px solid rgba(217,166,58,.38);
-  border-radius:var(--r-md);
-  box-shadow:inset 0 1px 0 rgba(255,235,190,.12),0 4px 12px rgba(0,0,0,.32);
+  border-radius:var(--r-sm);
+  box-shadow:inset 0 1px 0 rgba(255,235,190,.12),0 3px 8px rgba(0,0,0,.3);
 }
-.card>div:first-child{line-height:1.3;color:var(--ink)}
-.card small{color:var(--ink-muted);font-size:10.5px}
-.mid{display:flex;gap:6px;align-items:center}
+.card>div:first-child{line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{color:var(--ink-muted);font-size:9.5px}
+.mid{display:flex;gap:4px;align-items:center;min-width:0}
 .card canvas{
-  width:42px;
-  min-width:42px;
-  height:60px;
+  width:28px;
+  min-width:28px;
+  height:40px;
   background:rgba(10,4,14,.42);
   border:1px solid rgba(217,166,58,.22);
-  border-radius:var(--r-sm);
-  padding:2px;
+  border-radius:4px;
+  padding:1px;
 }
-.st{flex:1;display:grid;grid-template-columns:auto 1fr auto;gap:2px 5px;align-items:center;font-size:10.5px;color:#ead9e8;font-variant-numeric:tabular-nums}
-.st i{height:6px;background:rgba(0,0,0,.45);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.st{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr auto;gap:1px 3px;align-items:center;font-size:9.5px;line-height:1.15;color:#ead9e8;font-variant-numeric:tabular-nums}
+.st i{height:4.5px;min-width:12px;background:rgba(0,0,0,.45);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
 .st u{display:block;height:100%;border-radius:99px;transition:width 320ms var(--ease-out)}
 .perks{
-  font-size:10px;
+  font-size:9px;
   color:#9dff6a;
-  line-height:1.3;
+  line-height:1.2;
   background:rgba(12,5,16,.52);
   border:1px solid rgba(157,255,106,.22);
-  border-radius:var(--r-sm);
-  padding:3px 6px;
+  border-radius:4px;
+  padding:2px 4px;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
+  min-width:0;
 }
-.card .act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.card .act button{padding:5px 2px;font-size:11px}
+.card>button{padding:4px 2px;font-size:10.5px}
+.card .act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;min-width:0}
+.card .act button{padding:4px 1px;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#hire .card{padding:4px;gap:2px}
+#hire .card canvas{width:24px;min-width:24px;height:34px}
+#hire .st{gap:0 2px;font-size:9px}
+#hire .st i{height:4px}
+#hire .perks{padding:1px 3px;font-size:8.5px}
+#hire .card>button{padding:3px 2px;font-size:10px}
 .tbox{
   grid-column:1/-1;
   display:grid;
@@ -235,7 +248,8 @@ button.on{
 
 /* Bottom Navigation Tabs */
 #tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(217,166,58,.2)}
-#tabs button{padding:9px 0;font-size:11.5px;letter-spacing:-.1px;white-space:nowrap}
+#tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px;font-size:10.5px;line-height:1.15;letter-spacing:-.1px;white-space:nowrap}
+#tabs button span{font-size:15px;line-height:1.1}
 
 /* Home Screen */
 #home{
@@ -338,7 +352,7 @@ button.on{
 <div id="view"><canvas id="c" width="496" height="340"></canvas></div>
 <div class="box" id="msg"></div>
 <div id="dock"><div id="panel"><div class="row open" id="shop"></div><div class="row" id="floors"></div><div id="hire"></div><div id="staff"></div><div class="row" id="sys"></div><div class="row" id="hunt"></div></div>
-<nav id="tabs"><button class="on" data-t="shop">🎰 건설</button><button data-t="floors">🏢 층</button><button data-t="hire">🤝 고용</button><button data-t="staff">🤵 직원</button><button data-t="hunt">🐮 흑우</button><button data-t="sys">⚙️ 설정</button></nav></div>
+<nav id="tabs"><button class="on" data-t="shop"><span>🎰</span>건설</button><button data-t="floors"><span>🏢</span>층</button><button data-t="hire"><span>🤝</span>고용</button><button data-t="staff"><span>🤵</span>직원</button><button data-t="hunt"><span>🐮</span>흑우</button><button data-t="sys"><span>⚙️</span>설정</button></nav></div>
 </main>
 <script>
 const W=14,H=10,T=32,TOP=40,KEY='casino1',$=i=>document.getElementById(i),rnd=n=>Math.random()*n|0,say=t=>{const el=$('msg');if(el.textContent!==t){el.textContent=t;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}};
@@ -351,6 +365,7 @@ statue:{n:'황금 동상',c:4000,f:2,sat:16},fish:{n:'수족관',c:1800,f:1,sat:
 Object.assign(IT.bar,{sat:12,drink:40});IT.plant.sat=8;IT.fount.sat=10;
 for(const i of Object.values(IT)){i.c*=10;if(i.bet)i.bet*=10;if(i.drink)i.drink*=10}
 const CAT={game:'🎰 게임',bar:'🍸 바',deco:'🗿 장식'},catOf=i=>i.bet?'game':i.drink?'bar':'deco';let cat='game';
+IT.megaslot={n:'메가 슬롯머신',c:180000,bet:3500,f:5,sz:[3,5]};
 IT.roul.sz=[2,2];IT.wheel.sz=[2,2];IT.bj.sz=[3,2];IT.poker.sz=[3,2];IT.vip.sz=[3,2];IT.craps.sz=[3,2];IT.piano.sz=[2,1];IT.sofa.sz=[2,1];IT.fount.sz=[2,2];
 const sizeOf=(k,rot=0)=>{const[w,h]=IT[k]?.sz||[1,1];return(rot%2)?[h,w]:[w,h]};
 IT.roul.needStaff=1;IT.wheel.needStaff=1;IT.bj.needStaff=1;IT.poker.needStaff=1;IT.vip.needStaff=1;IT.craps.needStaff=1;
@@ -405,9 +420,23 @@ function visitSpot(q){
   q.f=s.f;q.o=null;q.visit=s.o;q.gx=gx;q.gy=gy;q.time=2+Math.random()*2;q.state=0;q.wp=null;q.path=null;return true;
 }
 
-function seat(q){const a=freeSeats();if(!a.length)return false;const s=a[rnd(a.length)],[gx,gy]=s.k.split(',').map(Number);s.o.used=1;Object.assign(q,{f:s.f,o:s.o,visit:null,gx,gy,time:3+Math.random()*3,state:0,wp:null,path:null});return true}
-function hunt([name,cost,p,stake,wt]){if(S.hunt===S.day)return say('흑우 섭외는 하루에 한 번이에요.');if(!freeSeats().length)return say('빈 게임 자리가 있어야 해요.');if(!pay(cost))return;S.hunt=S.day;
-if(Math.random()>p+best(3)*.002)return say(`💨 ${name} 섭외 실패... 다음에 다시!`);const q={x:0,y:(H-1)*T+TOP,type:rnd(2),whale:{name,stake,left:5,sum:0,wt}};seat(q);guests.push(q);say(`🐮 ${name} 입장! 5판을 즐기고 갈 거예요.`)}
+const whaleSeats=()=>freeSeats().filter(s=>needStaff(s.o.k));
+function seat(q){const a=q.whale?whaleSeats():freeSeats();if(!a.length)return false;const s=a[rnd(a.length)],[gx,gy]=s.k.split(',').map(Number);s.o.used=1;Object.assign(q,{f:s.f,o:s.o,visit:null,gx,gy,time:3+Math.random()*3,state:0,wp:null,path:null});return true}
+const huntLeft=()=>{if(S.huntDay!==S.day){S.huntDay=S.day;S.huntCnt=0}return Math.max(0,5-(S.huntCnt||0))};
+const mgLeft=()=>{if(S.mgDay!==S.day){S.mgDay=S.day;S.mgCnt=0}return Math.max(0,3-(S.mgCnt||0))};
+const isDealerRole=p=>{const r=staffSpr(p);return r==='st_mgr'||r==='st_srv'};
+const whaleDealer=()=>{const p=S.crew[S.whaleDealerIdx];return p&&isDealerRole(p)?p:null};
+function hunt([name,cost,p,stake,wt]){
+  if(huntLeft()<=0)return say('흑우 섭외는 하루에 5번까지예요! 내일 다시 불러보세요.');
+  if(!whaleSeats().length)return say('딜러가 배치된 빈 테이블·룰렛·빅휠이 있어야 흑우가 입장할 수 있어요!');
+  if(!pay(cost))return;
+  S.huntDay=S.day;S.huntCnt=(S.huntCnt||0)+1;
+  const dlRef=whaleDealer(),dlP=dlRef?dlRef.v[2]:Math.max(0,...S.crew.filter(isDealerRole).map(x=>x.v[2]));
+  if(Math.random()>Math.min(.95,p+dlP*.0035+best(3)*.001))return say(`💨 ${name} 섭외 실패... (오늘 ${S.huntCnt}/5회)`);
+  const dl=whaleDealer(),q={x:0,y:(H-1)*T+TOP,type:rnd(2),whale:{name,stake,left:5,sum:0,wt}};
+  seat(q);guests.push(q);
+  say(`🐮 ${name} 입장! (${S.huntCnt}/5회)${dl?` · 전담 딜러 ${dl.name}(딜링 ${dl.v[2]})`:''}`);
+}
 const FC=[0,50000,180000,500000,1500000],CARPET=[['#8e1f3b','#a02948'],['#17604a','#1e7358'],['#243b7a','#2d4a94'],['#5a2277','#6d2c8f'],['#1d1a22','#2e2836']];
 const STATS=['청소','수리','딜링','친절','보안','성실'];
 const SLOT_UPG_COST=[15000,35000,75000];
@@ -417,7 +446,7 @@ const starterCrew=()=>[
   {look:101,role:'🧹 시설관리',spr:'st_clean',name:'김청소',v:[32,30,12,18,12,26],wage:450},
   {look:202,role:'🃏 전문 딜러',spr:'st_mgr',name:'박딜러',v:[12,14,34,28,14,26],wage:500}
 ];
-const fresh=()=>({x10:1,v100:1,starterGiven:1,money:30000,pop:5,day:1,t:12,floors:[{'2,3':{k:'slot'},'3,3':{k:'slot'}}],crew:starterCrew(),apps:[],due:0,served:0,goal:0,diff:'easy',cleared:{},mStats:initMStats()});
+const fresh=()=>({x10:1,v100:1,starterGiven:1,money:30000,pop:5,day:1,t:12,floors:[{'2,3':{k:'slot'},'3,3':{k:'slot'}}],crew:starterCrew(),apps:[],due:0,served:0,goal:0,diff:'easy',cleared:{},mStats:initMStats(),themes:{},ownedThemes:['classic'],ev:null,ad:null,mission:null});
 let S=fresh(),cur=0,sel='slot',buildRot=0,hoverTile=null,guests=[],fx=[],spawn=0,speed=1,assignStaff=null;
 let trainTarget=null,moveItem=null;
 const maxCrew=()=>MAX_CREW[Math.min(MAX_CREW.length-1,Math.max(0,S.floors.length-1))];
@@ -433,6 +462,33 @@ const getUnlocked=()=>{try{const a=JSON.parse(localStorage.getItem(UKEY));if(Arr
 const isDiffOpen=k=>getUnlocked().includes(k);
 const unlockDiff=k=>{const a=getUnlocked();if(!a.includes(k)){a.push(k);try{localStorage.setItem(UKEY,JSON.stringify(a))}catch(e){}}};
 const diffCfg=()=>DIFF[S.diff||'easy']||DIFF.easy;
+const BKEY='casino1_best';
+const getBest=()=>{try{return JSON.parse(localStorage.getItem(BKEY))||{}}catch(e){return{}}};
+const setBest=(dk,m)=>{const b=getBest();if(m>(b[dk]||0)){b[dk]=Math.floor(m);try{localStorage.setItem(BKEY,JSON.stringify(b))}catch(e){}}};
+const rankOf=(m,tgt)=>{const r=m/Math.max(1,tgt);return r>=2.2?['SS','전설의 카지노 제왕']:r>=1.5?['S','황금빛 거물']:r>=1.0?['A','유능한 지배인']:r>=0.5?['B','성실한 매니저']:['C','동네 오락실 사장']};
+const THEMES={
+  classic:{n:'클래식 레드',c:0,p:['#8e1f3b','#a02948']},
+  emerald:{n:'로열 에메랄드',c:30000,p:['#17604a','#1e7358']},
+  sapphire:{n:'딥 사파이어',c:50000,p:['#243b7a','#2d4a94']},
+  neon:{n:'사이버 네온',c:80000,p:['#5a2277','#6d2c8f']},
+  gold:{n:'골드 VIP',c:150000,p:['#7a5a18','#946f22']}
+};
+const ADS=[
+  ['📰 전단지',5000,2,1.35,1.0],
+  ['📱 SNS 광고',20000,3,1.6,1.1],
+  ['💌 VIP 초청장',60000,3,1.8,1.2]
+];
+const mkMission=()=>{
+  const fl=Math.max(1,S.floors?S.floors.length:1),list=[
+    {k:'served',goal:25+fl*15,reward:12000*fl,n:`방문객 ${25+fl*15}명`},
+    {k:'rev',goal:40000*fl,reward:15000*fl,n:`매출 ${(40000*fl/10000)|0}만원`},
+    {k:'tips',goal:3000*fl,reward:10000*fl,n:`팁 ${(3000*fl).toLocaleString()}원`},
+    {k:'fines',goal:5000*fl,reward:12000*fl,n:`적발 벌금 ${(5000*fl).toLocaleString()}원`}
+  ];
+  return list[rnd(list.length)];
+};
+const evCfg=()=>S.ev&&S.ev.days>0?S.ev:null;
+const adCfg=()=>S.ad&&S.ad.days>0?S.ad:null;
 const FLOOR_RENT=[1500,3500,7000,12000,20000];
 const popCap=()=>{
   const seen={};let sum=5;
@@ -457,6 +513,9 @@ try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.floors)S=v}catch(e){}
 if(!S.x10){S.x10=1;S.money*=10;[...S.crew,...S.apps].forEach(p=>p.wage*=10)}
 if(!S.mStats)S.mStats=initMStats();
 if(!S.cleared)S.cleared={};
+if(!S.themes)S.themes={};
+if(!S.ownedThemes)S.ownedThemes=['classic'];
+if(!S.mission)S.mission=mkMission();
 if(!S.diff||!isDiffOpen(S.diff))S.diff='easy';
 if(!S.starterGiven&&!S.crew.length&&S.day===1){S.starterGiven=1;S.crew=starterCrew()}
 if(!S.v100){S.v100=1;[...S.crew,...S.apps].forEach(p=>{if(p.v&&Math.max(...p.v)<=15)p.v=p.v.map(n=>Math.min(100,n*10))})}
@@ -501,8 +560,31 @@ function applicant(){
 }
 function menu(){const F=$('floors'),P=$('shop'),St=$('staff'),Hr=$('hire');F.innerHTML=P.innerHTML=St.innerHTML=Hr.innerHTML=$('sys').innerHTML=$('hunt').innerHTML='';
 for(let i=0;i<5;i++){const own=i<S.floors.length;btn(F,own?`${i+1}층`:`🔒 ${i+1}층 ${FC[i]}원`,i===cur,()=>{if(own)cur=i;else if(i>S.floors.length)say('아래층부터 올려야 해요.');else if(pay(FC[i])){S.floors.push({});cur=i;say(`🏗 ${i+1}층 완공! 최대 고용 인원이 ${maxCrew()}명으로 늘었어요.`)}})}
+for(const[tk,tv]of Object.entries(THEMES)){
+  const owned=S.ownedThemes.includes(tk),on=(S.themes[cur]||'classic')===tk;
+  btn(F,owned?`🎨 ${tv.n}`:`🔒 ${tv.n}<br>${(tv.c/10000)}만`,on,()=>{
+    if(!owned){if(!pay(tv.c))return;S.ownedThemes.push(tk)}
+    S.themes[cur]=tk;say(`🎨 ${cur+1}층 테마를 [${tv.n}]으로 변경했어요!`);
+  });
+}
 for(const[k,n]of Object.entries(CAT))btn(P,n,cat===k,()=>cat=k);
-WHALE.forEach(w=>btn($('hunt'),`🐮 ${w[0]}<br>섭외 ${w[1]}원<br><small>성공 ${w[2]*100|0}% / 판돈 ${w[3]}</small>`,false,()=>hunt(w)));
+WHALE.forEach(w=>btn($('hunt'),`🐮 ${w[0]}<br>섭외 ${w[1].toLocaleString()}원<br><small>판돈 ${w[3].toLocaleString()}원</small>`,false,()=>hunt(w)));
+ADS.forEach(([an,ac,ad,sp,rv])=>btn($('hunt'),`${an}<br>${ac.toLocaleString()}원<br><small>${ad}일 · 유입×${sp}</small>`,S.ad?.n===an,()=>{
+  if(S.ad?.days>0)return say(`이미 [${S.ad.n}] 광고가 진행 중이에요!`);
+  if(pay(ac)){S.ad={n:an,days:ad,sp,rv};say(`${an} 시작! ${ad}일간 손님이 몰려옵니다.`)}
+}));
+btn($('hunt'),`🎲 홀/짝 한 판<br><small>오늘 남은 ${mgLeft()}/3회</small>`,false,openMiniGame);
+const wStatus=document.createElement('div');wStatus.className='hire-hd';
+const curDl=whaleDealer();
+wStatus.innerHTML=`<span>🐮 오늘 흑우 호출: ${5-huntLeft()}/5회 · 전담 딜러: ${curDl?`<b>${curDl.name}</b>(딜링 ${curDl.v[2]})`:'미지정'}</span>`;
+$('hunt').appendChild(wStatus);
+const dealers=S.crew.map((p,idx)=>({p,idx})).filter(x=>isDealerRole(x.p));
+if(dealers.length){
+  dealers.forEach(({p,idx})=>btn($('hunt'),`🃏 ${p.name}<br><small>딜링 ${p.v[2]}</small>`,S.whaleDealerIdx===idx,()=>{
+    S.whaleDealerIdx=S.whaleDealerIdx===idx?-1:idx;
+    say(S.whaleDealerIdx===idx?`📌 흑우 전담 딜러로 ${p.name}(딜링 ${p.v[2]})을(를) 지정했어요!`:'흑우 전담 딜러 지정을 해제했어요.');
+  }));
+}else{const nd=document.createElement('div');nd.className='hire-hd';nd.textContent='전담 배치 가능한 딜러 포지션(전문 딜러 / 바·딜러) 직원이 없어요.';$('hunt').appendChild(nd)}
 for(const[k,i]of Object.entries(IT).filter(([k,i])=>catOf(i)===cat)){const open=S.floors.length>=i.f;const[sw,sh]=sizeOf(k),szTag=sw*sh>1?` <small>[${sw}×${sh}]</small>`:'';btn(P,open?`${i.n}${szTag}<br>${i.c}원`:`🔒 ${i.n}${szTag}<br>${i.f}층 필요`,sel===k,()=>{if(open){sel=k;say(i.n+(i.bet?` (판돈 ${i.bet}원${i.needStaff?' · 직원 필요':''})`:i.drink?` (옆자리 손님이 ${i.drink}원 주문)`:' (옆자리 만족도 상승)')+' 바닥을 눌러 배치하세요.')}})}
 btn(P,'✋ 이동',sel==='move',()=>{sel='move';moveItem=null;say('옮길 시설물을 눌러 선택하세요.')});
 btn(P,'⬆️ 슬롯 강화',sel==='upg',()=>{sel='upg';say(`강화할 슬롯머신을 눌러주세요! (1강 ${SLOT_UPG_COST[0].toLocaleString()} / 2강 ${SLOT_UPG_COST[1].toLocaleString()} / 3강 ${SLOT_UPG_COST[2].toLocaleString()}원)`)});
@@ -512,6 +594,7 @@ const hhd=document.createElement('div');hhd.className='hire-hd';hhd.innerHTML=`<
 btn($('sys'),speed?`⏩ ${speed}배속`:'⏸ 정지',false,()=>speed=speed===1?3:speed===3?0:1);
 btn($('sys'),'💾 저장하기',false,()=>say('저장했어요.'));
 btn($('sys'),`🎚 난이도: ${diffCfg().n}`,false,()=>{const open=DIFF_ORDER.filter(isDiffOpen);S.diff=open[(open.indexOf(S.diff||'easy')+1)%open.length];syncDiffUI();say(`난이도가 [${diffCfg().n}]으로 변경됐어요. (세율 ${Math.round(diffCfg().taxRate*100)}%)`)});
+btn($('sys'),`🏆 최고 기록<br><small>${((getBest()[S.diff||'easy']||0)/10000).toLocaleString()}만원</small>`,false,()=>say(`[${diffCfg().n}] 역대 최고 기록: ${(getBest()[S.diff||'easy']||0).toLocaleString()}원`));
 btn($('sys'),`🏁 1년 목표<br><small>${(diffCfg().target/10000).toLocaleString()}만원</small>`,false,()=>say(`[${diffCfg().n}] 365일 마감 시 보유금 ${diffCfg().target.toLocaleString()}원 이상 달성!`));
 if(trainTarget&&S.crew.includes(trainTarget)){
   const tb=document.createElement('div');tb.className='box tbox';
@@ -557,7 +640,7 @@ const card=(p,label,fn,isNew,box)=>{
 };
 S.apps.forEach(p=>card(p,'1명 선택 고용',()=>{if(S.crew.length>=maxCrew())return say(`직원은 현재 ${maxCrew()}명까지예요. 층을 올리면 최대 인원이 늘어나요!`);S.crew.push(p);S.apps=[];say(`🤝 ${p.name}(${p.role||'직원'})을(를) 고용했어요!`)},true,Hr));
 if(!S.crew.length){const emp=document.createElement('div');emp.className='hire-hd';emp.textContent='고용된 직원이 없어요. [🤝 고용] 탭에서 지원자 4명 중 1명을 뽑아보세요!';St.appendChild(emp)}
-S.crew.forEach(p=>card(p,'내보내기',()=>{if(assignStaff===p)assignStaff=null;if(trainTarget===p)trainTarget=null;S.crew=S.crew.filter(q=>q!==p)},false,St))}
+S.crew.forEach(p=>card(p,'내보내기',()=>{if(assignStaff===p)assignStaff=null;if(trainTarget===p)trainTarget=null;S.crew=S.crew.filter(q=>q!==p);if(S.whaleDealerIdx>=S.crew.length)S.whaleDealerIdx=-1},false,St))}
 $('c').onclick=e=>{const r=$('c').getBoundingClientRect(),a=((e.clientX-r.left)/r.width*496-OX)/20,b=((e.clientY-r.top)/r.height*340-OY)/10,x=Math.floor((a+b)/2),y=Math.floor((b-a)/2);
 if(x<0||x>=W||y<0||y>=H||(x===0&&y===H-1))return;const f=S.floors[cur],hit=occAt(f,x,y);
 if(assignStaff){
@@ -586,7 +669,7 @@ else if(sel==='move'){
   }
 }
 else if(sel==='upg'){
-  if(hit&&hit.o.k==='slot'){
+  if(hit&&(hit.o.k==='slot'||hit.o.k==='megaslot')){
     const lv=hit.o.lv||0;
     if(lv>=3)return say('이 슬롯머신은 이미 최대 강화(★3)예요!');
     const cost=SLOT_UPG_COST[lv];
@@ -608,25 +691,35 @@ $('c').onmousemove=e=>{const r=$('c').getBoundingClientRect(),a=((e.clientX-r.le
 $('c').onmouseleave=()=>hoverTile=null;
 const pop=(f,x,y,t,c)=>fx.push({f,x:iso(x+.5,y+.5)[0],y:iso(x+.5,y+.5)[1]-30,t,c,l:1.3});
 function finish(q){const i=IT[q.o.k],near=k=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>S.floors[q.f][(q.gx+a)+','+(q.gy+b)]?.k===k);
-if(q.whale){const w=q.whale,v=Math.random()<.8?w.stake:-w.stake;w.sum+=v;S.money=Math.max(0,S.money+v);pop(q.f,q.gx,q.gy,(v>0?'+':'')+v,v>0?'#ffe066':'#ff6b6b');q.o.used=0;if(--w.left>0&&seat(q))return;say(`🐮 ${w.name} 퇴장. 정산 ${w.sum}원`);q.state=2;return}
+if(q.whale){
+  const w=q.whale,dl=whaleDealer(),dlStat=dl?dl.v[2]:Math.max(0,...S.crew.filter(isDealerRole).map(x=>x.v[2]));
+  const winP=Math.min(.95,.62+dlStat*.0032);
+  const v=Math.random()<winP?Math.round(w.stake*(1+dlStat*.002)):-w.stake;
+  w.sum+=v;S.money=Math.max(0,S.money+v);
+  if(v>=0)S.mStats.rev+=v;else S.mStats.exp+=-v;
+  S.mStats.served++;
+  pop(q.f,q.gx,q.gy,(dl&&v>0?'🃏':'')+(v>0?'+':'')+v,v>0?'#ffe066':'#ff6b6b');
+  q.o.used=0;if(--w.left>0&&seat(q))return;
+  say(`🐮 ${w.name} 퇴장. 정산 ${w.sum.toLocaleString()}원${dl?` (전담 ${dl.name})`:''}`);q.state=2;return;
+}
 const around=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>IT[S.floors[q.f][(q.gx+a)+','+(q.gy+b)]?.k]).filter(Boolean),drink=Math.max(0,...around.map(n=>n.drink||0));if(drink&&Math.random()<.5){S.money+=drink;S.mStats.rev+=drink;pop(q.f,q.gx,q.gy+1,'🍸+'+drink,'#7df9ff')}
 const stf=S.crew.find(p=>AI.get(p)?.station?.o===q.o),deal=stf?stf.v[2]*.006+best(2)*.002:best(2)*.004,kind=stf?stf.v[3]:best(3),sec=Math.max(best(4),stf?stf.v[4]:0);
-const slotMul=q.o.k==='slot'?(1+(q.o.lv||0)*.45):1,baseBet=Math.round(i.bet*slotMul);
+const slotMul=(q.o.k==='slot'||q.o.k==='megaslot')?(1+(q.o.lv||0)*.45):1,baseBet=Math.round(i.bet*slotMul);
 const df=diffCfg(),hi=q.o.k==='vip'?1.6:q.o.k==='poker'?1.4:q.o.k==='bj'||q.o.k==='craps'?1.25:1;
 const jpP=.04*df.riskMul*hi,chP=.03*df.riskMul*hi;
-let v=Math.round(baseBet*(1+deal)),r=Math.random();
+const evRv=evCfg()?.k==='fever'?1.3:1,adRv=adCfg()?.rv||1;let v=Math.round(baseBet*(1+deal)*evRv*adRv),r=Math.random();
 if(r<jpP){v=-baseBet*4;S.mStats.jackpot-=v;pop(q.f,q.gx,q.gy,'잭팟! '+v,'#ff7ac6')}
 else if(r<jpP+chP){
   if(Math.random()>sec*.01){v=-baseBet*2;S.mStats.cheat-=v;pop(q.f,q.gx,q.gy,'속임수! '+v,'#ff6b6b')}
   else if(sec>=65){const fn=Math.round(baseBet*(sec>=85?.8:.4));v+=fn;S.mStats.fines+=fn;pop(q.f,q.gx,q.gy,'🚨적발! +'+v,'#52c77a')}
   else pop(q.f,q.gx,q.gy,'+'+v,'#ffe066');
 }else pop(q.f,q.gx,q.gy,'+'+v,'#ffe066');
-if(kind>=65&&Math.random()<(kind-45)/100){const tip=Math.round(baseBet*(kind>=85?.3:.18));v+=tip;S.mStats.tips+=tip;pop(q.f,q.gx,q.gy-1,'💸팁+'+tip,'#9dff6a')}
+if((kind>=65||evCfg()?.k==='celeb')&&Math.random()<((kind-45)/100+(evCfg()?.k==='celeb'?.25:0))){const tip=Math.round(baseBet*(kind>=85?.3:.18));v+=tip;S.mStats.tips+=tip;pop(q.f,q.gx,q.gy-1,'💸팁+'+tip,'#9dff6a')}
 if(v>=0)S.mStats.rev+=v;else S.mStats.exp+=-v;
 S.mStats.served++;
 S.money=Math.max(0,S.money+v);const s=45+kind*.22+Math.min(45,around.reduce((a,n)=>a+(n.sat||0),0))+count('fount')*8+(r<jpP?30:0);
 S.pop=Math.max(0,Math.min(popCap(),S.pop+(s-52)/40));S.served++;q.o.used=0;
-const brkCut=q.o.k==='slot'?(q.o.lv||0)*.008:0;
+const brkCut=(q.o.k==='slot'||q.o.k==='megaslot')?(q.o.lv||0)*.008:0;
 if(Math.random()<Math.max(.08,.25-best(0)*.0015))q.o.dirty=1;if(Math.random()<Math.max(.005,.05-best(1)*.0004-brkCut))q.o.broken=1;
 q.hops??=1+rnd(3);
 if(q.hops-->0){if(Math.random()<.38&&visitSpot(q))return;if(seat(q))return}
@@ -647,12 +740,27 @@ if(S.t>=30){
     S.pop=Math.max(0,S.pop-drop);
     penMsg=` · ⚠️ 방치 하락 -${drop.toFixed(1)}`;
   }
+  if(S.ev&&S.ev.days>0){S.ev.days--;if(S.ev.days<=0)S.ev=null}
+  if(S.ad&&S.ad.days>0){S.ad.days--;if(S.ad.days<=0)S.ad=null}
+  let evMsg='';
+  if(!S.ev&&Math.random()<.16){
+    const roll=Math.random();
+    if(roll<.32){S.ev={k:'fever',n:'🔥 불금 피버',days:1};evMsg=' · 🔥 불금 피버! (손님×2, 매출+30%)'}
+    else if(roll<.6){S.ev={k:'celeb',n:'🌟 스트리머 방문',days:1};evMsg=' · 🌟 스트리머 방문! (팁 확률↑)'}
+    else if(roll<.8){
+      if(best(1)>=60){evMsg=' · ⚡ 정전! 정비팀이 즉시 복구'}
+      else{const fCost=Math.round(3000*S.floors.length*df.costMul);S.money=Math.max(0,S.money-fCost);S.mStats.exp+=fCost;evMsg=` · ⚡ 정전 수리비 -${fCost.toLocaleString()}원`}
+    }else{
+      if(best(4)>=60){S.pop=Math.min(popCap(),S.pop+3);evMsg=' · 👮 불시 단속 모범 통과! (+인기3)'}
+      else{const fCost=Math.round(8000*S.floors.length*df.costMul);S.money=Math.max(0,S.money-fCost);S.mStats.exp+=fCost;evMsg=` · 👮 단속 과태료 -${fCost.toLocaleString()}원`}
+    }
+  }
   const nm=new Date(2027,0,S.day).getMonth()+1;
   if(S.day>=END_DAY)checkDiffClear();else if(nm!==pm||S.day%30===1)showMonthReport(pm);
-  say(`마감! 인건비 ${wageC.toLocaleString()} + 임대료 ${rentC.toLocaleString()} + 유지비 ${upC.toLocaleString()}원${penMsg}`);save();
+  say(`마감! 인건비 ${wageC.toLocaleString()} + 임대료 ${rentC.toLocaleString()} + 유지비 ${upC.toLocaleString()}원${penMsg}${evMsg}`);save();
 }
 if(S.due&&S.day*30+S.t>=S.due){S.due=0;S.apps=[0,1,2,3].map(applicant);say('📋 지원자 4명이 도착했어요! [🤝 고용] 탭에서 1명을 선택하세요.');menu()}
-spawn-=dt;if(spawn<=0){spawn=Math.max(.25,(3-S.pop/45)/S.floors.length);
+spawn-=dt;if(spawn<=0){const evSp=evCfg()?.k==='fever'?2:1,adSp=adCfg()?.sp||1;spawn=Math.max(.2,(3-S.pop/45)/S.floors.length/(evSp*adSp));
 const free=freeSeats();
 if(free.length){const s=free[rnd(free.length)],[gx,gy]=s.k.split(',').map(Number);s.o.used=1;guests.push({f:s.f,o:s.o,gx,gy,x:0,y:(H-1)*T+TOP,time:5+Math.random()*6,state:0,type:(S.pop>=60&&Math.random()<.12)?19+rnd(2):rnd(19)})}}
 for(const q of guests){
@@ -774,6 +882,27 @@ else if(k==='slot'){
   else{drawSprR('slot',cx,cy+4,26,flip);if(o.used&&f){R('#ffe066',cx-5,cy-17,2,2);R('#ff7ac6',cx+4,cy-19,2,2)}}
   if(o.lv){g.font='9px Jua,sans-serif';g.fillStyle=o.lv>=3?'#ffe066':o.lv===2?'#ff9ce3':'#7df9ff';g.fillText('★'.repeat(o.lv),cx,cy-25)}
 }
+else if(k==='megaslot'){
+  const sw=rot%2?4.6:2.6,sh=rot%2?2.6:4.6,bx=x+.2,by=y+.2;
+  if(o.lv)disc(o.lv>=3?'#ffd24a88':o.lv===2?'#ff7ac666':'#7df9ff55',cx,cy+12,48,21);
+  disc('#00000050',cx,cy+12,42,18);
+  cube('#2a0d47',bx,by,sw,sh,0,34);
+  cube('#d4af37',bx-.05,by-.05,sw+.1,sh+.1,34,4);
+  cube('#5e197d',bx+.1,by+.1,sw-.2,sh-.2,38,14);
+  cube('#ffd24a',bx+.18,by+.18,sw-.36,sh-.36,52,5);
+  // 3 spinning mega reels & neon chase lights
+  const reels=['7','★','💎','👑'],rc=f?'#ffe066':'#ff7ac6';
+  for(let i=-1;i<=1;i++){
+    const rx=cx+i*14-5,ry=cy-40;
+    R('#180826',rx,ry,10,16);R('#fff6d6',rx+1,ry+1,8,14);
+    g.font='bold 10px Jua,sans-serif';g.fillStyle=o.used?'#ff2e63':'#d9381e';
+    g.fillText(o.used?reels[(f+i+4)%4]:'7',rx+5,ry+11);
+  }
+  R(rc,cx-22,cy-54,44,3);
+  g.font='bold 10px Jua,sans-serif';g.fillStyle='#ffe066';g.strokeStyle='#000';g.lineWidth=2.5;
+  g.strokeText('MEGA',cx,cy-58);g.fillText('MEGA',cx,cy-58);
+  if(o.lv){g.font='10px Jua,sans-serif';g.fillStyle=o.lv>=3?'#ffe066':o.lv===2?'#ff9ce3':'#7df9ff';g.fillText('★'.repeat(o.lv),cx,cy-68)}
+}
 else if(k==='roul'){disc('#00000040',cx,cy+7,18,8);drawSprR('roul',cx,cy+9,32,flip);if(rot>=2)cube('#5a3418',rot===2?x+.35:x+1.5,rot===2?y+1.5:y+.35,rot===2?1.3:.2,rot===2?.2:1.3,10,5)}
 else if(k==='bj'){disc('#00000040',cx,cy+9,30,13);drawSprR('tbl_sm',cx,cy+11,38,flip);if(rot===2)cube('#4a2612',x+.2,y+1.65,2.6,.2,10,4);else if(rot===3)cube('#4a2612',x+1.65,y+.2,.2,2.6,10,4)}
 else if(k==='poker'){disc('#00000040',cx,cy+9,33,14);drawSprR('tbl_lg',cx,cy+11,40,flip);if(rot===2)cube('#4a2612',x+.2,y+1.65,2.6,.2,10,4);else if(rot===3)cube('#4a2612',x+1.65,y+.2,.2,2.6,10,4)}
@@ -881,7 +1010,7 @@ const GUEST_SPR=[0,1,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,21].map(i=>'g'+i)
 const WHALE_SPR=['ev0','vip1','vip0'];
 function staffSpr(p){if(p.spr)return p.spr;const i=p.v.indexOf(Math.max(...p.v));if(i===0)return'st_clean';if(i===4)return'st_sec';if(i===3)return(p.look??0)%2?'st_host':'st_srv';if(i===2)return(p.look??0)%2?'st_srv':'st_mgr';return'st_mgr'}
 function portrait(p){p.look??=rnd(1e6);const c=document.createElement('canvas');c.width=28;c.height=40;const ctx=c.getContext('2d'),k=staffSpr(p),s=SPR[k];if(atlasImg.complete&&s){const[sx,sy,sw,sh]=s,th=36,dw=sw*th/sh;ctx.drawImage(atlasImg,sx,sy,sw,sh,(28-dw)/2,38-th,dw,th)}return c}
-function draw(now){g.setTransform(1,0,0,1,0,0);g.textAlign='center';const c=CARPET[cur];
+function draw(now){g.setTransform(1,0,0,1,0,0);g.textAlign='center';const c=THEMES[S.themes?.[cur]]?.p||CARPET[cur]||THEMES.classic.p;
 const sky=g.createLinearGradient(0,0,0,220);sky.addColorStop(0,'#160b26');sky.addColorStop(1,'#36184a');g.fillStyle=sky;g.fillRect(0,0,496,340);
 for(let i=0;i<24;i++){const sx=(i*73+19)%496,sy=(i*29+7)%72;R((i+(now/600|0))%3?'#ffeaa7':'#ff7ac6',sx,sy,1.5,1.5)}
 for(let i=0;i<16;i++)R('#241036',i*32,72-(i*37%42),24,200);
@@ -953,17 +1082,19 @@ function checkDiffClear(){
   if(S.ended||S.day<END_DAY)return;
   S.ended=1;
   const dk=S.diff||'easy',df=DIFF[dk],ok=S.money>=df.target;
+  setBest(dk,S.money);
+  const[grd,gTitle]=rankOf(S.money,df.target),bestM=getBest()[dk]||Math.floor(S.money);
   if(ok){S.cleared[dk]=1;if(df.next)unlockDiff(df.next);}
   const box=$('monthModal'),body=$('mmBody');
-  const title=ok?`🏆 1년 결산 · [${df.n}] 클리어!`:`⏰ 1년 결산 · [${df.n}] 종료`;
+  const title=ok?`🏆 1년 결산 · [${df.n}] ${grd}등급!`:`⏰ 1년 결산 · [${df.n}] ${grd}등급`;
   const sub=ok
-    ?(df.next?`🎉 다음 난이도 <b>[${DIFF[df.next].n}]</b> 해금!`:'👑 모든 난이도를 정복한 전설의 카지노 오너!')
-    :`목표 금액까지 ${Math.max(0,df.target-Math.floor(S.money)).toLocaleString()}원 부족했어요.`;
+    ?(df.next?`🏅 ${gTitle} · 다음 난이도 <b>[${DIFF[df.next].n}]</b> 해금!`:`👑 ${gTitle} · 모든 난이도 정복!`)
+    :`🏅 ${gTitle} · 목표까지 ${Math.max(0,df.target-Math.floor(S.money)).toLocaleString()}원 부족`;
   body.innerHTML=`<h3>${title}</h3>
     <div class="mm-grid">
       <div class="mm-item">최종 보유금<b>${Math.floor(S.money).toLocaleString()}원</b></div>
       <div class="mm-item ${ok?'pos':'neg'}">목표 금액<b>${df.target.toLocaleString()}원</b></div>
-      <div class="mm-item">최종 층수<b>${S.floors.length}층</b></div>
+      <div class="mm-item">최고 기록<b>${bestM.toLocaleString()}원</b></div>
       <div class="mm-item">누적 방문객<b>${S.served.toLocaleString()}명</b></div>
     </div>
     <div class="mm-net">${sub}</div>
@@ -989,6 +1120,13 @@ function showMonthReport(month){
   const m=S.mStats,df=diffCfg(),preNet=m.rev-m.exp;
   const tax=preNet>0?Math.round(preNet*df.taxRate):0;
   if(tax>0)S.money=Math.max(0,S.money-tax);
+  let misHtml='';
+  if(S.mission){
+    const mv=m[S.mission.k]||0,done=mv>=S.mission.goal;
+    if(done){S.money+=S.mission.reward;misHtml=`<div class="mm-item pos" style="grid-column:1/-1">🎯 미션 성공! (${S.mission.n})<b>+${S.mission.reward.toLocaleString()}원</b></div>`}
+    else{misHtml=`<div class="mm-item" style="grid-column:1/-1">🎯 미션 실패 (${S.mission.n})<b>${mv.toLocaleString()} / ${S.mission.goal.toLocaleString()}</b></div>`}
+  }
+  S.mission=mkMission();
   const net=preNet-tax,box=$('monthModal'),body=$('mmBody');
   body.innerHTML=`<h3>📊 ${month}월 영업 결산 (${df.n})</h3>
     <div class="mm-grid">
@@ -1000,6 +1138,7 @@ function showMonthReport(month){
       <div class="mm-item neg">영업세 (${Math.round(df.taxRate*100)}%)<b>-${tax.toLocaleString()}원</b></div>
       <div class="mm-item neg">잭팟·피해<b>-${(m.jackpot+m.cheat).toLocaleString()}원</b></div>
       <div class="mm-item">세전 이익<b>${preNet>=0?'+':''}${preNet.toLocaleString()}원</b></div>
+      ${misHtml}
     </div>
     <div class="mm-net">세후 순이익: ${net>=0?'+':''}${net.toLocaleString()}원<br><small style="color:#ffe299;font-size:11.5px">🏁 1년 목표 달성률: ${Math.min(100,Math.floor(S.money/df.target*100))}% (${Math.floor(S.money).toLocaleString()} / ${df.target.toLocaleString()}원 · D-${Math.max(0,END_DAY-S.day)})</small></div>
     <button id="mmClose">확인하고 다음 달 시작</button>`;
@@ -1007,8 +1146,40 @@ function showMonthReport(month){
   box.classList.add('open');
   S.mStats=initMStats();
 }
+function openMiniGame(){
+  if(mgLeft()<=0)return say('오늘의 미니게임 3회를 모두 사용했어요! 내일 다시 도전하세요.');
+  const box=$('monthModal'),body=$('mmBody');
+  let bet=Math.min(50000,Math.max(10000,Math.floor(S.money/5/10000)*10000||10000));
+  const render=(res='')=>{
+    const left=mgLeft();
+    body.innerHTML=`<h3>🎲 홀 / 짝 미니게임 (${3-left}/3회)</h3>
+      <div class="mm-net">${res||(left>0?`주사위 2개의 합이 홀/짝인지 맞추면 2배! (남은 횟수 ${left}회)`:'오늘 3회를 모두 사용했어요!')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:8px">
+        ${[10000,50000,100000].map(v=>`<button data-b="${v}" class="${bet===v?'on':''}">${(v/10000)}만</button>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+        <button id="mgOdd" class="on">홀 (ODD)</button>
+        <button id="mgEven" class="on">짝 (EVEN)</button>
+      </div>
+      <button id="mgClose">닫기</button>`;
+    body.querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>{bet=+el.dataset.b;render(res)});
+    const play=isOdd=>{
+      if(mgLeft()<=0)return render('오늘의 미니게임 3회를 모두 사용했어요! 내일 다시 도전하세요.');
+      if(!pay(bet))return render(`잔액이 부족해요! (${bet.toLocaleString()}원 필요)`);
+      S.mgDay=S.day;S.mgCnt=(S.mgCnt||0)+1;
+      const d1=1+rnd(6),d2=1+rnd(6),sum=d1+d2,win=(sum%2===1)===isOdd;
+      if(win){S.money+=bet*2;S.mStats.rev+=bet*2;render(`🎉 주사위 ${d1}+${d2}=${sum} (${sum%2?'홀':'짝'})! +${bet.toLocaleString()}원 승리!`)}
+      else{render(`😢 주사위 ${d1}+${d2}=${sum} (${sum%2?'홀':'짝'})! -${bet.toLocaleString()}원 아쉽네요...`)}
+      save();hud();
+    };
+    body.querySelector('#mgOdd').onclick=()=>play(true);
+    body.querySelector('#mgEven').onclick=()=>play(false);
+    body.querySelector('#mgClose').onclick=()=>box.classList.remove('open');
+  };
+  render();box.classList.add('open');
+}
 function hud(){const d=new Date(2027,0,S.day),m=S.t/30*1440,q=GOALS[S.goal];
-$('hud').innerHTML=`<div class="hud-top"><span>📅 ${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})</span><span>🕒 ${String(m/60|0).padStart(2,'0')}:${String((m%60/10|0)*10).padStart(2,'0')}</span></div><div class="hud-stats"><div class="hud-chip money">💰 ${Math.floor(S.money).toLocaleString()}원</div><div class="hud-chip">⭐ 인기 ${Math.floor(S.pop)}</div><div class="hud-chip">🤵 직원 ${S.crew.length}/${maxCrew()}</div></div><div class="hud-goal">${S.ended?`👑 자유 경영 중 · [${diffCfg().n}] 목표 ${(diffCfg().target/10000).toLocaleString()}만원`:`🏁 1년 결산 D-${Math.max(0,END_DAY-S.day)} · 목표 ${(diffCfg().target/10000).toLocaleString()}만원${q?` (보조: ${q[0]})`:''}`}</div>`}
+$('hud').innerHTML=`<div class="hud-top"><span>📅 ${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})${evCfg()?` ${evCfg().n}`:''}${adCfg()?` ${adCfg().n}`:''}</span><span>🕒 ${String(m/60|0).padStart(2,'0')}:${String((m%60/10|0)*10).padStart(2,'0')}</span></div><div class="hud-stats"><div class="hud-chip money">💰 ${Math.floor(S.money).toLocaleString()}원</div><div class="hud-chip">⭐ 인기 ${Math.floor(S.pop)}</div><div class="hud-chip">🤵 직원 ${S.crew.length}/${maxCrew()}</div></div><div class="hud-goal">${S.ended?`👑 자유 경영 중 · [${diffCfg().n}] 목표 ${(diffCfg().target/10000).toLocaleString()}만원`:`🏁 1년 결산 D-${Math.max(0,END_DAY-S.day)} · 목표 ${(diffCfg().target/10000).toLocaleString()}만원${q?` (보조: ${q[0]})`:''}`}</div>`}
 let last=performance.now();
 function loop(now){const d=Math.min(.1,(now-last)/1000);last=now;if($('home').classList.contains('hide'))for(let i=0;i<speed;i++)update(d);for(const f of fx){f.y-=14*d;f.l-=d}fx=fx.filter(f=>f.l>0);draw(now);hud();requestAnimationFrame(loop)}
 // 두 손가락 확대·축소 (PC는 Ctrl+휠)
